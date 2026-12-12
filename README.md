@@ -13,11 +13,11 @@ Focal uses immediate public release after verification. Trixie requires a review
 
 ## Recipe structure and target support
 
-package-manifest.json is the package index. It points to one target file per distro, release, and architecture. Each target file holds its exact base, source publication, pinned .dsc and source archives, supported source versions, package version, binary names, patch IDs, and changelog entry. The platform repository's packages.json separately pins the target's build image, snapshot repositories, runner, scan ecosystem, release policy, and whether repository publication is supported.
+[package-manifest.json](package-manifest.json) is the package index. It points to one target file per distro, release, and architecture. Each target file holds its exact base, source publication, pinned .dsc and source archives, supported source versions, package version, binary names, patch IDs, and changelog entry. The platform repository's packages.json separately pins the target's build image, snapshot repositories, runner, scan ecosystem, release policy, and whether repository publication is supported.
 
 A target ID names a distribution, release codename, and architecture, such as `ubuntu-focal-amd64` or `debian-trixie-amd64`. The package manifest and platform policy keep each target's source pins, patches, binary names, and test evidence independent. CI verifies amd64 user-space behavior inside Linux containers using the runner's host kernel. No specific kernel version or arm64 target is configured.
 
-The fetched source is the distribution's complete source package, including distro-specific packaging and existing patches. An upstream Git submodule alone would omit that state. Source files are pinned by URL, size, and SHA-256. The source descriptor and detached upstream archive signature have not been cryptographically verified; the recipe records that limitation.
+The fetched source is the distribution's complete source package, including distro-specific packaging and existing patches. An upstream Git submodule alone would omit that state. Source files are pinned by URL, size, and SHA-256. Signed Debian Sources indexes authenticate the Trixie source-file hashes. The target recipes record the limits of separate uploader and upstream signature verification.
 
 ## Patch and version policy
 
@@ -35,7 +35,7 @@ GetPatched-authored recipes, patches, tests, and documentation are MIT-licensed 
 
 ## Build and verification
 
-To verify Focal locally, start from a clean checkout on a disposable Linux Docker host:
+To verify Focal locally, use a disposable Linux host with Git, Python 3, GnuPG, and Docker with amd64 support. Start from a clean checkout and use a new output directory:
 
     git clone https://github.com/getpatched/platform.git
     git clone --branch getpatched/focal https://github.com/getpatched/packaging-libarchive.git
