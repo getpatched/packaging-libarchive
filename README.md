@@ -4,20 +4,20 @@ GetPatched maintains selected, tested security backports for package versions wh
 
 ## Targets
 
-| Target ID | Distribution and pinned source | Candidate version | Binaries | State |
+| Target ID | Distribution and pinned source | GetPatched version | Binaries | State |
 |---|---|---|---|---|
-| `ubuntu-focal-amd64` | Ubuntu 20.04 LTS, public updates; `3.4.0-2ubuntu1.5` | `3.4.0-2ubuntu1.5+getpatched1` | `libarchive13`, `libarchive-tools` | Development candidate; release checks passed previously, no production package is published |
-| `debian-trixie-amd64` | Debian 13; `3.7.4-4+deb13u1` | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Development verification passed; production release remains pending |
+| `ubuntu-focal-amd64` | Ubuntu 20.04 LTS, public updates; [`3.4.0-2ubuntu1.5`](targets/ubuntu/focal-amd64.json) | `3.4.0-2ubuntu1.5+getpatched1` | `libarchive13`, `libarchive-tools` | [Available through public APT](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) |
+| `debian-trixie-amd64` | Debian 13; [`3.7.4-4+deb13u1`](targets/debian/trixie-amd64.json) | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Unpublished development build. The Platform release policy has no libarchive entry for Trixie. |
 
-Both targets are public immediately after their own release checks; neither has a sponsor delay. The Trixie target is not release-ready until an exact-source UBSan check reproduces the baseline overflow and passes after the backport, installed-package regressions, package tests, scans, consumer checks, and signed APT client checks pass.
+Focal uses immediate public release after verification. Trixie publication requires a reviewed libarchive release entry, an enabled Trixie repository, and current release verification.
 
 ## Recipe structure and target support
 
-package-manifest.json is the package index. It points to one target file per distro, release, and architecture. Each target file holds its exact base, source publication, pinned .dsc and source archives, supported source versions, package version, binary names, patch IDs, and changelog entry. The platform repository's packages.json separately pins the target's build image, snapshot repositories, runner, scan ecosystem, release policy, and whether repository publication is supported.
+[package-manifest.json](package-manifest.json) is the package index. It points to one target file per distro, release, and architecture. Each target file holds its exact base, source publication, pinned .dsc and source archives, supported source versions, package version, binary names, patch IDs, and changelog entry. The platform repository's packages.json separately pins the target's build image, snapshot repositories, runner, scan ecosystem, release policy, and whether repository publication is supported.
 
-A target ID names a distribution, release codename, and architecture, such as `ubuntu-focal-amd64` or `debian-trixie-amd64`. The package manifest and platform policy keep each target's source pins, patches, binary names, and test evidence independent. Do not claim support or enable publication until that exact combination passes a clean build, installed regressions, vulnerability scans, and an APT client test. This repository has no arm64 target.
+A target ID names a distribution, release codename, and architecture, such as `ubuntu-focal-amd64` or `debian-trixie-amd64`. The package manifest and platform policy keep each target's source pins, patches, binary names, and test evidence independent. CI verifies amd64 user-space behavior inside Linux containers using the runner's host kernel. No specific kernel version or arm64 target is configured.
 
-The fetched source is the distribution's complete source package, including distro-specific packaging and existing patches. An upstream Git submodule alone would omit that state. Source files are pinned by URL, size, and SHA-256. The source descriptor and detached upstream archive signature have not been cryptographically verified; the recipe records that limitation.
+The fetched source is the distribution's complete source package, including distro-specific packaging and existing patches. An upstream Git submodule alone would omit that state. Source files are pinned by URL, size, and SHA-256. Signed Debian Sources indexes authenticate the Trixie source-file hashes. The target recipes record the limits of separate uploader and upstream signature verification.
 
 ## Patch and version policy
 
@@ -29,23 +29,20 @@ The output version retains the full distro source version and adds `+getpatched1
 
 ## Sponsorship and licensing
 
-This target is public immediately after release checks pass, so it has no sponsor-only binary period. Every active individual GitHub Sponsors tier receives early access to targets explicitly marked sponsor-first; there is no tier allowlist or minimum amount. A one-time sponsorship qualifies only while GitHub reports it active. Organization sponsorships are not yet supported because the service cannot securely map one to a specific GitHub user; organization membership alone never grants access. For sponsor-first targets, access ends when GitHub reports the sponsorship inactive. GetPatched does not permit redistribution of official early-channel binaries before public release; upstream and distribution license rights remain in force.
+Focal has no sponsor-only binary period. Every active individual GitHub Sponsors tier receives early access to targets explicitly marked sponsor-first; there is no tier allowlist or minimum amount. A one-time sponsorship qualifies only while GitHub reports it active. Organization sponsorships are not yet supported because the service cannot securely map one to a specific GitHub user; organization membership alone never grants access. For sponsor-first targets, access ends when GitHub reports the sponsorship inactive. GetPatched does not permit redistribution of official early-channel binaries before public release; upstream and distribution license rights remain in force.
 
 GetPatched-authored recipes, patches, tests, and documentation are MIT-licensed from day one. Anyone may build from public source and redistribute an independent build under MIT and applicable third-party licenses. The MIT file does not replace upstream or Ubuntu copyright and licensing obligations in the source or compiled package. Preserve LICENSES/ubuntu-source-copyright and comply with each included component's license. The prior full-source snapshot remains on the legacy branch: https://github.com/getpatched/packaging-libarchive/tree/legacy
 
 ## Build and verification
 
-From a clean checkout on a disposable Linux Docker host:
+To verify Focal locally, use a disposable Ubuntu 24.04 host with Git, Python 3.12, GnuPG, current CA certificates, and BuildKit-enabled Docker with `linux/amd64` support. On other Linux hosts, set `GETPATCHED_CA_BUNDLE` if the system bundle is outside `/etc/ssl/certs/ca-certificates.crt`. Start from a clean checkout and use a new output directory:
 
     git clone https://github.com/getpatched/platform.git
     git clone --branch getpatched/focal https://github.com/getpatched/packaging-libarchive.git
     python3 platform/scripts/build-package.py --source packaging-libarchive --target ubuntu-focal-amd64 --output build/libarchive
 
-For the Debian Trixie candidate, use its target branch and exact target ID:
+Maintainers with repository write access can run [Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) from the maintained `getpatched/debian-trixie` branch with `drift` off. This builds the targets listed in that branch's manifest, including `debian-trixie-amd64`. The Trixie job's logs are public. Build-input artifacts are retained for 30 days, and test and scan artifacts for 14 days.
 
-    git clone --branch getpatched/debian-trixie https://github.com/getpatched/packaging-libarchive.git packaging-libarchive-trixie
-    python3 platform/scripts/build-package.py --source packaging-libarchive-trixie --target debian-trixie-amd64 --output build/libarchive-trixie
+Package CI builds from the recipe's pinned sources and runs the configured package tests, compatibility checks, temporary signed APT binary installation, and paired scans. The run leaves production unchanged. [Retained Trixie evidence](https://github.com/getpatched/packaging-libarchive/actions/runs/48878533778#artifacts)
 
-The Trixie command is documented for reproducibility. Hosted run [41756486947](https://github.com/getpatched/platform/actions/runs/41756486947) verified both installed phases and the temporary signed APT client flow. Production release remains disabled.
-
-The builder consumes the target's pinned inputs, runs baseline and patched installed-package checks, retains scan evidence, and tests signed APT installation of the binary and source packages. It does not publish binaries. Ubuntu Pro/ESM compatibility is not tested or claimed.
+The separate Focal Platform builder above runs installed baseline and patched checks, retains scan evidence, and tests binary installation and source retrieval through a temporary signed APT repository. It leaves production unchanged. Ubuntu Pro/ESM compatibility remains outside the tested scope.
