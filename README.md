@@ -41,7 +41,7 @@ To verify Focal locally, use a disposable Ubuntu 24.04 host with Git, Python 3.1
     git clone --branch getpatched/focal https://github.com/getpatched/packaging-libarchive.git
     python3 platform/scripts/build-package.py --source packaging-libarchive --target ubuntu-focal-amd64 --output build/libarchive
 
-Maintainers with repository write access can run [Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) from the maintained `getpatched/debian-trixie` branch with `drift` off. This builds the targets listed in that branch's manifest, including `debian-trixie-amd64`. The Trixie job's logs are public. Build-input artifacts are retained for 30 days, and test and scan artifacts for 14 days.
+[Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) runs after pushes to `getpatched/focal` and `getpatched/debian-trixie`. It builds the targets in the pushed commit's manifest. Maintainers can also dispatch the workflow on either branch with `drift` off. The weekly schedule checks source and dependency drift. Job logs are public. Build-input artifacts are retained for 30 days, and test and scan artifacts for 14 days.
 
 Package CI builds from the recipe's pinned sources and runs the configured package tests, compatibility checks, temporary signed APT binary installation, and paired scans. The run leaves production unchanged. [Retained Trixie evidence](https://github.com/getpatched/packaging-libarchive/actions/runs/48878533778#artifacts)
 
