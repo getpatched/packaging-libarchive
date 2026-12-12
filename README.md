@@ -4,10 +4,10 @@ GetPatched maintains selected, tested security backports for package versions wh
 
 ## Targets
 
-| Target ID | Distribution and pinned source | Candidate version | Binaries | State |
+| Target ID | Distribution and pinned source | GetPatched version | Binaries | State |
 |---|---|---|---|---|
-| `ubuntu-focal-amd64` | Ubuntu 20.04 LTS, public updates; `3.4.0-2ubuntu1.5` | `3.4.0-2ubuntu1.5+getpatched1` | `libarchive13`, `libarchive-tools` | [Available through public APT](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) |
-| `debian-trixie-amd64` | Debian 13; `3.7.4-4+deb13u1` | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Unpublished development build. The current Platform release matrix excludes this target. |
+| `ubuntu-focal-amd64` | Ubuntu 20.04 LTS, public updates; [`3.4.0-2ubuntu1.5`](targets/ubuntu/focal-amd64.json) | `3.4.0-2ubuntu1.5+getpatched1` | `libarchive13`, `libarchive-tools` | [Available through public APT](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) |
+| `debian-trixie-amd64` | Debian 13; [`3.7.4-4+deb13u1`](targets/debian/trixie-amd64.json) | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Unpublished development build. The current Platform release matrix excludes this target. |
 
 Focal uses immediate public release after verification. Trixie requires a reviewed Platform policy entry and current release verification before publication.
 
@@ -29,7 +29,7 @@ The output version retains the full distro source version and adds `+getpatched1
 
 ## Sponsorship and licensing
 
-This target is public immediately after release checks pass, so it has no sponsor-only binary period. Every active individual GitHub Sponsors tier receives early access to targets explicitly marked sponsor-first; there is no tier allowlist or minimum amount. A one-time sponsorship qualifies only while GitHub reports it active. Organization sponsorships are not yet supported because the service cannot securely map one to a specific GitHub user; organization membership alone never grants access. For sponsor-first targets, access ends when GitHub reports the sponsorship inactive. GetPatched does not permit redistribution of official early-channel binaries before public release; upstream and distribution license rights remain in force.
+Focal has no sponsor-only binary period. Every active individual GitHub Sponsors tier receives early access to targets explicitly marked sponsor-first; there is no tier allowlist or minimum amount. A one-time sponsorship qualifies only while GitHub reports it active. Organization sponsorships are not yet supported because the service cannot securely map one to a specific GitHub user; organization membership alone never grants access. For sponsor-first targets, access ends when GitHub reports the sponsorship inactive. GetPatched does not permit redistribution of official early-channel binaries before public release; upstream and distribution license rights remain in force.
 
 GetPatched-authored recipes, patches, tests, and documentation are MIT-licensed from day one. Anyone may build from public source and redistribute an independent build under MIT and applicable third-party licenses. The MIT file does not replace upstream or Ubuntu copyright and licensing obligations in the source or compiled package. Preserve LICENSES/ubuntu-source-copyright and comply with each included component's license. The prior full-source snapshot remains on the legacy branch: https://github.com/getpatched/packaging-libarchive/tree/legacy
 
