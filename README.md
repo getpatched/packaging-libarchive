@@ -35,7 +35,7 @@ GetPatched-authored recipes, patches, tests, and documentation are MIT-licensed 
 
 ## Build and verification
 
-To verify Focal locally, use a disposable Linux host with Git, Python 3, GnuPG, and Docker with amd64 support. Start from a clean checkout and use a new output directory:
+To verify Focal locally, use a disposable Ubuntu 24.04 host with Git, Python 3.12, GnuPG, current CA certificates, and BuildKit-enabled Docker with `linux/amd64` support. On other Linux hosts, set `GETPATCHED_CA_BUNDLE` if the system bundle is outside `/etc/ssl/certs/ca-certificates.crt`. Start from a clean checkout and use a new output directory:
 
     git clone https://github.com/getpatched/platform.git
     git clone --branch getpatched/focal https://github.com/getpatched/packaging-libarchive.git
