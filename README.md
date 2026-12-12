@@ -43,6 +43,6 @@ To verify Focal locally, start from a clean checkout on a disposable Linux Docke
 
 Maintainers with repository write access can run [Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) from the maintained `getpatched/debian-trixie` branch with `drift` off. This builds the targets listed in that branch's manifest, including `debian-trixie-amd64`. The Trixie job's logs are public. Build-input artifacts are retained for 30 days, and test and scan artifacts for 14 days.
 
-Package CI builds from the recipe's pinned sources and runs the configured package tests, compatibility checks, temporary signed APT installation, and paired scans. The run leaves production unchanged. [Retained Trixie evidence](https://github.com/getpatched/packaging-libarchive/actions/runs/48878533778#artifacts)
+Package CI builds from the recipe's pinned sources and runs the configured package tests, compatibility checks, temporary signed APT binary installation, and paired scans. The run leaves production unchanged. [Retained Trixie evidence](https://github.com/getpatched/packaging-libarchive/actions/runs/48878533778#artifacts)
 
-The builder consumes the target's pinned inputs, runs baseline and patched installed-package checks, retains scan evidence, and tests signed APT installation of the binary and source packages. It does not publish binaries. Ubuntu Pro/ESM compatibility is not tested or claimed.
+The separate Focal Platform builder above runs installed baseline and patched checks, retains scan evidence, and tests binary installation and source retrieval through a temporary signed APT repository. It leaves production unchanged. Ubuntu Pro/ESM compatibility remains outside the tested scope.
