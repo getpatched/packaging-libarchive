@@ -7,9 +7,9 @@ GetPatched maintains selected, tested security backports for package versions wh
 | Target ID | Distribution and pinned source | GetPatched version | Binaries | State |
 |---|---|---|---|---|
 | `ubuntu-focal-amd64` | Ubuntu 20.04 LTS, public updates; [`3.4.0-2ubuntu1.5`](targets/ubuntu/focal-amd64.json) | `3.4.0-2ubuntu1.5+getpatched1` | `libarchive13`, `libarchive-tools` | [Available through public APT](https://github.com/getpatched/platform/blob/main/docs/public-apt.md) |
-| `debian-trixie-amd64` | Debian 13; [`3.7.4-4+deb13u1`](targets/debian/trixie-amd64.json) | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Unpublished development build. The current Platform release matrix excludes this target. |
+| `debian-trixie-amd64` | Debian 13; [`3.7.4-4+deb13u1`](targets/debian/trixie-amd64.json) | `3.7.4-4+deb13u1+getpatched1` | `libarchive13t64`, `libarchive-tools` | Unpublished development build. The Platform release policy has no libarchive entry for Trixie. |
 
-Focal uses immediate public release after verification. Trixie requires a reviewed Platform policy entry and current release verification before publication.
+Focal uses immediate public release after verification. Trixie publication requires a reviewed libarchive release entry, an enabled Trixie repository, and current release verification.
 
 ## Recipe structure and target support
 
