@@ -35,13 +35,13 @@ GetPatched-authored recipes, patches, tests, and documentation are MIT-licensed 
 
 ## Build and verification
 
-From a clean checkout on a disposable Linux Docker host:
+To verify Focal locally, start from a clean checkout on a disposable Linux Docker host:
 
     git clone https://github.com/getpatched/platform.git
     git clone --branch getpatched/focal https://github.com/getpatched/packaging-libarchive.git
     python3 platform/scripts/build-package.py --source packaging-libarchive --target ubuntu-focal-amd64 --output build/libarchive
 
-For the Debian Trixie candidate, run [Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) from the maintained `getpatched/debian-trixie` branch with `drift` off. This builds the targets listed in that branch's manifest, including `debian-trixie-amd64`. Find the Trixie job and its retained source, toolchain, test, and scan evidence in the run's artifacts.
+Maintainers with repository write access can run [Package CI](https://github.com/getpatched/packaging-libarchive/actions/workflows/package-ci.yml) from the maintained `getpatched/debian-trixie` branch with `drift` off. This builds the targets listed in that branch's manifest, including `debian-trixie-amd64`. The Trixie job's logs are public. Build-input artifacts are retained for 30 days, and test and scan artifacts for 14 days.
 
 Package CI builds from the recipe's pinned sources and runs the configured package tests, compatibility checks, temporary signed APT installation, and paired scans. The run leaves production unchanged. [Retained Trixie evidence](https://github.com/getpatched/packaging-libarchive/actions/runs/48878533778#artifacts)
 
